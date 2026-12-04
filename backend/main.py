@@ -10,7 +10,7 @@ def guardar():
     d = request.json
     con = mysql.connector.connect(host="localhost", user="root", password="1234", database="canciones_db")
     cur = con.cursor()
-    cur.execute(f"INSERT INTO canciones (titulo, artista) VALUES ('{d['titulo']}', '{d['artista']}')")
+    cur.execute("INSERT INTO canciones (titulo, artista) VALUES (%s, %s)", (d["titulo"], d["artista"]))
     con.commit()
     con.close()
     return {"ok": True}, 201
